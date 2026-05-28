@@ -1,0 +1,93 @@
+export default function GeoCodeGenerator() {
+const generateQuery = () => {
+const lat = document.getElementById('lat').value.trim();
+const lon = document.getElementById('lon').value.trim();
+const radius = document.getElementById('radius').value.trim() || '1';
+
+if (!lat || !lon) {
+  alert('Please enter latitude and longitude');
+  return;
+}
+const query = `geocode:${lat},${lon},${radius}km`;
+document.getElementById('output').value = query;
+
+};
+
+const copyText = async () => {
+const text = document.getElementById('output').value;
+
+if (!text) return;
+await navigator.clipboard.writeText(text);
+const btn = document.getElementById('copyBtn');
+btn.innerText = 'Copied!';
+setTimeout(() => {
+  btn.innerText = 'Copy';
+}, 1500);
+
+};
+
+return (
+<div className="min-h-screen bg-black text-white flex items-center justify-center p-6">
+<div className="w-full max-w-xl bg-zinc-900 rounded-3xl shadow-2xl p-8 border border-zinc-800">
+<h1 className="text-3xl font-bold mb-2">X/Twitter Geocode Generator</h1>
+<p className="text-zinc-400 mb-8">
+Generate location search queries instantly.
+</p>
+
+    <div className="space-y-5">
+      <div>
+        <label className="block mb-2 text-sm text-zinc-300">Latitude</label>
+        <input
+          id="lat"
+          type="text"
+          placeholder="20.44688390076661"
+          className="w-full rounded-2xl bg-zinc-800 border border-zinc-700 p-4 outline-none focus:border-white"
+        />
+      </div>
+      <div>
+        <label className="block mb-2 text-sm text-zinc-300">Longitude</label>
+        <input
+          id="lon"
+          type="text"
+          placeholder="85.89524393418637"
+          className="w-full rounded-2xl bg-zinc-800 border border-zinc-700 p-4 outline-none focus:border-white"
+        />
+      </div>
+      <div>
+        <label className="block mb-2 text-sm text-zinc-300">Radius (km)</label>
+        <input
+          id="radius"
+          type="number"
+          defaultValue="1"
+          className="w-full rounded-2xl bg-zinc-800 border border-zinc-700 p-4 outline-none focus:border-white"
+        />
+      </div>
+      <button
+        onClick={generateQuery}
+        className="w-full bg-white text-black font-semibold rounded-2xl py-4 hover:scale-[1.01] transition"
+      >
+        Generate Query
+      </button>
+      <div>
+        <label className="block mb-2 text-sm text-zinc-300">Output</label>
+        <textarea
+          id="output"
+          readOnly
+          rows={3}
+          className="w-full rounded-2xl bg-zinc-800 border border-zinc-700 p-4 outline-none resize-none"
+          placeholder="geocode:20.44688390076661,85.89524393418637,1km"
+        />
+      </div>
+      <button
+        id="copyBtn"
+        onClick={copyText}
+        className="w-full bg-zinc-700 hover:bg-zinc-600 rounded-2xl py-4 font-medium transition"
+      >
+        Copy
+      </button>
+    </div>
+  </div>
+</div>
+
+);
+}
